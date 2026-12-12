@@ -1,0 +1,34 @@
+name: Import Expressive Cutout source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-expressive-cutout.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out destination
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Import complete upstream source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth=1 --branch dev https://github.com/EvanKoe/expressive-cutout.git /tmp/expressive-cutout
+          rsync -a --delete --exclude='.git/' --exclude='.github/workflows/import-expressive-cutout.yml' /tmp/expressive-cutout/ ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No upstream files changed."
+            exit 0
+          fi
+          git commit -m "[CHORE] Import EvanKoe expressive-cutout source"
+          git push origin HEAD:main
