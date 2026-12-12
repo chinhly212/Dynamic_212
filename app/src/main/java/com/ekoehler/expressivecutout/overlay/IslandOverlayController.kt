@@ -2925,9 +2925,11 @@ class IslandOverlayController(private val context: Context) {
         currentDeadlineMs = null
         // Never time out a live cutout while it's active — it stays until playback / the call stops.
         if (isPinnedLiveTile() || currentEvent.value?.pinned == true) return
-        // A system event with its own duration override wins; everything else uses the global normal.
-        val seconds = currentSystemEventType?.let { eventDurations[it] }
-            ?: behaviourState.value.normalDurationSeconds
+        // Notifications (no system-event type) preview for four seconds. System events retain
+        // their configured per-event duration, falling back to the user's normal duration.
+        val seconds = currentSystemEventType?.let {
+            eventDurations[it] ?: behaviourState.value.normalDurationSeconds
+        } ?: NOTIFICATION_PREVIEW_SECONDS
         currentDeadlineMs = System.currentTimeMillis() + seconds * 1_000L
         dismissJob = scope.launch {
             delay(seconds * 1_000L)
@@ -3133,5 +3135,8 @@ class IslandOverlayController(private val context: Context) {
          * fires, so the overlay isn't caught in the screenshot or left behind the power dialog.
          */
         const val CENTER_ACTION_SETTLE_MS = 260L
+
+        /** Notification preview duration before the island dismisses back to its idle state. */
+        private const val NOTIFICATION_PREVIEW_SECONDS = 4
     }
 }
