@@ -201,8 +201,6 @@
     <string name="music_button_presets">Kiểu có sẵn</string>
     <string name="music_preset_rounded">Bo tròn</string>
     <string name="music_preset_pill">Viên thuốc</string>
-    <string name="label_default">Mặc định</string>
-    <string name="label_custom">Tùy chỉnh</string>
     <string name="phone_show_photo_title">Ảnh liên hệ</string>
     <string name="phone_show_photo_desc">Hiển thị ảnh người gọi trên Dynamic Island; dùng ảnh đại diện mặc định nếu không có.</string>
     <string name="phone_show_duration_title">Thời lượng cuộc gọi</string>
@@ -292,11 +290,8 @@
     <string name="action_cancel">Hủy</string>
     <string name="action_select">Chọn</string>
     <string name="action_change">Thay đổi</string>
-    <string name="action_reset">Đặt lại</string>
     <string name="label_solid">Màu đơn</string>
     <string name="label_gradient">Chuyển màu</string>
-    <string name="label_custom">Tùy chỉnh</string>
-    <string name="label_default">Mặc định</string>
     <string name="action_buttons_enable_title">Hiển thị nút thao tác</string>
     <string name="action_buttons_enable_desc">Hiển thị các nút thao tác của thông báo khi Dynamic Island được mở rộng.</string>
     <string name="action_buttons_toast_title">Thông báo xác nhận</string>
