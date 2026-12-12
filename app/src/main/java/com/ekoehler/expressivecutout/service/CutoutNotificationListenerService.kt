@@ -618,7 +618,7 @@ class CutoutNotificationListenerService : NotificationListenerService() {
         val textLines = extras?.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)
             ?.mapNotNull { it?.toString()?.takeIf(String::isNotBlank) }
             ?.takeIf { it.isNotEmpty() }
-            ?.joinToString("\\n")
+            ?.joinToString("\n")
         val text = bigText ?: normalText ?: textLines
         val progress = getProgressDataOrNull(sbn)
         val appName = NotificationHeaderResolver.resolveAppName(this, notification.packageName)
