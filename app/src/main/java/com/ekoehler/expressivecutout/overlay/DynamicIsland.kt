@@ -362,11 +362,10 @@ private const val MEDIA_CONTENT_ROW_HEIGHT_DP = 44
 private const val MEDIA_EXPANDED_BOTTOM_PADDING_DP = 16
 
 /**
- * Extra height reserved for the expanded music tile only, on top of what its rows strictly measure.
- * The tile packs artwork, track text, the progress bar and the transport row into one column, and at
- * the bare content height they read as cramped against each other and the cutout.
+ * No extra height is added to the music tile's base: its artwork row and bottom inset exactly fill
+ * the configured expanded card. Progress and transport rows receive their own measured allowances.
  */
-private const val MEDIA_EXPANDED_EXTRA_HEIGHT_DP = 40
+private const val MEDIA_EXPANDED_EXTRA_HEIGHT_DP = 0
 
 /**
  * The expanded music tile's base height, taken from its own content rather than the user's expanded
