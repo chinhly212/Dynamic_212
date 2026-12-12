@@ -2467,12 +2467,6 @@ private fun MusicWaveform(
  * follows live playback from [NowPlayingBus], which is also where the tap is sent. Sized off
  * [heightDp], the user's own normal-cutout height, exactly as the badge opposite it is.
  */
-/**
- * One transport button on the trailing edge of the music tile's normal cutout, opposite the cover.
- * Which action it carries — previous, play/pause, next — is the user's pick; the play/pause icon
- * follows live playback from [NowPlayingBus], which is also where the tap is sent. Sized off
- * [heightDp], the user's own normal-cutout height, exactly as the badge opposite it is.
- */
 @Composable
 private fun MediaNormalButton(
     action: MusicRightButtonAction,
