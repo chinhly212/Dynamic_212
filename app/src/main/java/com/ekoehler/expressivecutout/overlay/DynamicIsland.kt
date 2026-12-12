@@ -2455,7 +2455,7 @@ private fun MusicWaveform(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        levels.forEachIndexed { index, level ->
+        levels.forEach { level ->
             Box(
                 modifier = Modifier
                     .width(3.dp)
