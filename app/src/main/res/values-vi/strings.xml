@@ -787,4 +787,9 @@
     <string name="statusbar_preview_time">2:34</string>
 
     <string name="profile_github_project_url">https://github.com/chinhly212/Dynamic_212</string>
+    <string name="dynamic_island_icon">Biểu tượng Dynamic Island</string>
+    <string name="dynamic_island_album_art">Ảnh bìa album</string>
+    <string name="media_previous">Bài trước</string>
+    <string name="media_play_pause">Phát hoặc tạm dừng</string>
+    <string name="media_next">Bài tiếp theo</string>
 </resources>
