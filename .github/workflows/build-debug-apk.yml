@@ -39,11 +39,16 @@ jobs:
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKMANAGER" ]; then
             echo "sdkmanager not found at $SDKMANAGER"
-            find "$ANDROID_HOME" -maxdepth 4 -type f -name sdkmanager -print || true
+            find "$ANDROID_HOME" -maxdepth 5 -type f -name sdkmanager -print || true
             exit 1
           fi
+
           yes | "$SDKMANAGER" --licenses || true
-          "$SDKMANAGER" "platform-tools" "platforms;android-37-ext2"
+
+          echo "Checking the exact Android 37.2 platform package..."
+          "$SDKMANAGER" --list --channel=3 | grep -E 'platforms;android-37([.]2)?([[:space:]]|$)' || true
+
+          "$SDKMANAGER" "platform-tools" "platforms;android-37.2"
 
       - name: Build debug APK
         run: |
