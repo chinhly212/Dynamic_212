@@ -40,13 +40,11 @@ internal class IslandMotion(
 
     /** Spatial motion on a 0–1 fraction (the reveal). Springs may overshoot past 1; clamp consumers. */
     fun float(baseMs: Int = BASE_TRANSITION_MS): AnimationSpec<Float> =
-        if (expressive) spatialSpec(speed, bounce, visibilityThreshold = 0.001f)
-        else tween(durationMillis = scaled(baseMs), easing = EaseInOutEasing)
+        spring(dampingRatio = ISLAND_OVERSHOOT_DAMPING, stiffness = ISLAND_SPRING_STIFFNESS, visibilityThreshold = 0.001f)
 
-    /** Spatial motion on sizes, offsets and corner radii. */
+    /** Spatial motion on sizes, offsets and corner radii. Uses the same elastic overshoot. */
     fun dp(): AnimationSpec<Dp> =
-        if (expressive) spatialSpec(speed, bounce, visibilityThreshold = Dp.VisibilityThreshold)
-        else tween(durationMillis = scaled(BASE_TRANSITION_MS), easing = EaseInOutEasing)
+        spring(dampingRatio = ISLAND_OVERSHOOT_DAMPING, stiffness = ISLAND_SPRING_STIFFNESS, visibilityThreshold = Dp.VisibilityThreshold)
 
     /**
      * Like [dp] but critically damped (no overshoot), for a size that grows incrementally rather than
@@ -159,7 +157,14 @@ internal class IslandMotion(
          * animation is expressed relative to this, so the duration slider scales them in
          * proportion.
          */
-        const val BASE_TRANSITION_MS = 220
+        const val BASE_TRANSITION_MS = 350
+
+        /**
+         * Shared spring for the primary expand/collapse motion. A damping ratio below 0.6
+         * gives the subtle overshoot of the requested elastic pill transition.
+         */
+        private const val ISLAND_OVERSHOOT_DAMPING = 0.55f
+        private const val ISLAND_SPRING_STIFFNESS = 380f
 
         /**
          * Standard ease-in-out — cubic-bezier(0.42, 0.0, 0.58, 1.0) — for
