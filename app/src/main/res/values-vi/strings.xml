@@ -776,4 +776,14 @@
     <string name="hotspot_turn_off">Tắt</string>
     <string name="hotspot_turn_off_failed">Không thể tắt điểm phát sóng.</string>
 
+
+    <!-- URLs and upstream attribution are intentionally kept unchanged. -->
+    <string name="profile_github_url">https://github.com/EvanKoe</string>
+    <string name="profile_linkedin_url">https://www.linkedin.com/in/evan-koehler-it/</string>
+    <string name="profile_reddit_url">https://www.reddit.com/r/ExpressiveByEvan</string>
+    <string name="edroid_github_url">https://github.com/EvanKoe/E-Droid/</string>
+    <string name="profile_coffee_url">https://buymeacoffee.com/evankoe</string>
+    <string name="dev_card_author">Expressive By Evan</string>
+    <string name="statusbar_preview_time">2:34</string>
+
 </resources>
