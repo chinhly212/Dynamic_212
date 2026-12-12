@@ -817,4 +817,9 @@
     <string name="hotspot_turn_off_color">Turn off button color</string>
     <string name="hotspot_turn_off">Turn off</string>
     <string name="hotspot_turn_off_failed">Couldn\'t turn the hotspot off</string>
+    <string name="dynamic_island_icon">Dynamic Island icon</string>
+    <string name="dynamic_island_album_art">Album artwork</string>
+    <string name="media_previous">Previous track</string>
+    <string name="media_play_pause">Play or pause</string>
+    <string name="media_next">Next track</string>
 </resources>
