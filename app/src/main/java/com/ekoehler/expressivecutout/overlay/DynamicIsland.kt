@@ -2312,6 +2312,10 @@ private fun CollapsedContent(
     hotspot: HotspotState = HotspotState(),
     progressBarColor: CutoutColor? = null,
 ) {
+    // Live playback drives the compact equalizer beside the album artwork.
+    val nowPlaying by NowPlayingBus.state.collectAsStateWithLifecycle()
+    val isMusicPlaying = event.media != null && nowPlaying?.isPlaying == true
+
     // The music tile's single transport button, opposite its cover. Never on the stuck-to-camera
     // pill (barely wider than the badge) nor beside the tiny player, which has no room for it.
     val rightButton = event.media
@@ -2372,6 +2376,14 @@ private fun CollapsedContent(
                 customColor = progressBarColor?.resolve(event.primaryColor(), event.primaryColor()),
             )
         }
+        if (isMusicPlaying && rightButton == null && !isStickToCamera) {
+            MusicWaveform(
+                tint = event.accent,
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .padding(end = (heightDp * 0.16f).dp + trailingInsetDp.dp),
+            )
+        }
         rightButton?.let { action ->
             MediaNormalButton(
                 action = action,
@@ -2422,6 +2434,46 @@ private fun CollapsedContent(
  * [heightDp], the user's own normal-cutout height, exactly as the badge opposite it is.
  */
 @Composable
+/**
+ * Four independently phased bars echo the compact music waveform from the requested design.
+ * The animation exists only while playback is active, so paused music consumes no animation work.
+ */
+@Composable
+private fun MusicWaveform(
+    tint: Color,
+    modifier: Modifier = Modifier,
+) {
+    val transition = rememberInfiniteTransition(label = "musicWaveform")
+    val levels = listOf(
+        transition.animateFloat(0.22f, 0.95f, infiniteRepeatable(tween(390, easing = LinearEasing), RepeatMode.Reverse), label = "wave1"),
+        transition.animateFloat(0.35f, 0.78f, infiniteRepeatable(tween(520, easing = LinearEasing), RepeatMode.Reverse), label = "wave2"),
+        transition.animateFloat(0.18f, 1f, infiniteRepeatable(tween(330, easing = LinearEasing), RepeatMode.Reverse), label = "wave3"),
+        transition.animateFloat(0.3f, 0.86f, infiniteRepeatable(tween(460, easing = LinearEasing), RepeatMode.Reverse), label = "wave4"),
+    )
+    Row(
+        modifier = modifier.height(18.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        levels.forEachIndexed { index, level ->
+            Box(
+                modifier = Modifier
+                    .width(3.dp)
+                    .height(14.dp)
+                    .graphicsLayer { scaleY = level.value }
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(tint),
+            )
+        }
+    }
+}
+
+/**
+ * One transport button on the trailing edge of the music tile's normal cutout, opposite the cover.
+ * Which action it carries — previous, play/pause, next — is the user's pick; the play/pause icon
+ * follows live playback from [NowPlayingBus], which is also where the tap is sent. Sized off
+ * [heightDp], the user's own normal-cutout height, exactly as the badge opposite it is.
+ */
 private fun MediaNormalButton(
     action: MusicRightButtonAction,
     heightDp: Int,
