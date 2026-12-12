@@ -599,8 +599,27 @@ class CutoutNotificationListenerService : NotificationListenerService() {
         }
 
         val extras = notification.notification.extras
-        val title = extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()
-        val text = extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString()
+        val title = extras?.getCharSequence(Notification.EXTRA_TITLE_BIG)
+            ?.toString()
+            ?.takeIf { it.isNotBlank() }
+            ?: extras?.getCharSequence(Notification.EXTRA_TITLE)
+                ?.toString()
+                ?.takeIf { it.isNotBlank() }
+
+        // Messaging apps often put the complete message in BIG_TEXT while EXTRA_TEXT contains
+        // only the shortened preview. Prefer the expanded text, then fall back to normal text.
+        // Inbox-style notifications may instead provide multiple lines in EXTRA_TEXT_LINES.
+        val bigText = extras?.getCharSequence(Notification.EXTRA_BIG_TEXT)
+            ?.toString()
+            ?.takeIf { it.isNotBlank() }
+        val normalText = extras?.getCharSequence(Notification.EXTRA_TEXT)
+            ?.toString()
+            ?.takeIf { it.isNotBlank() }
+        val textLines = extras?.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)
+            ?.mapNotNull { it?.toString()?.takeIf(String::isNotBlank) }
+            ?.takeIf { it.isNotEmpty() }
+            ?.joinToString("\\n")
+        val text = bigText ?: normalText ?: textLines
         val progress = getProgressDataOrNull(sbn)
         val appName = NotificationHeaderResolver.resolveAppName(this, notification.packageName)
         val postTimeMs = NotificationHeaderResolver.resolvePostTimeMs(notification.postTime)
