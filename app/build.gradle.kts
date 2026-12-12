@@ -83,6 +83,11 @@ dependencies {
     implementation(libs.androidx.savedstate)
     implementation(libs.androidx.datastore.preferences)
 
+    // Dynamic Island motion, album-art color extraction, and transitions
+    implementation("androidx.dynamicanimation:dynamicanimation:1.0.0")
+    implementation("androidx.palette:palette-ktx:1.0.0")
+    implementation("androidx.transition:transition-ktx:1.5.0")
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
